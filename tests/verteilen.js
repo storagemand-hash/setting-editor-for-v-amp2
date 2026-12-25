@@ -31,6 +31,14 @@ export default {
   'T05 Browser ohne MIDI: verständlicher Hinweis': async () => {
     const e = await editorSeite(1280, 760, 'x'); e.f.navigator.requestMIDIAccess = undefined; e.$('#verbinden').click(); await bis(() => e.$('#verbindung').className === 'abgelehnt', 'abgelehnt'); await warte(10); gleich(e.$('#verbindungHilfe').textContent, 'Dieser Browser kann kein MIDI. Nimm Firefox, Chrome oder Edge.'); e.weg();
   },
+  'T10 Firefox unter Linux ohne jeden Anschluss: Hinweis auf Chrome und start.sh, sonst nicht': async () => {
+    for (const [kennung, anschluss, text] of [['X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0', false, 'Firefox findet kein MIDI. Nimm Chrome oder starte mit start.sh.'], ['X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0', true, 'Ist das Gerät an? Stecken beide MIDI-Kabel?'], ['Windows NT 10.0; rv:154.0) Gecko/20100101 Firefox/154.0', false, 'Ist das Gerät an? Stecken beide MIDI-Kabel?']]) {
+      const e = await editorSeite(1280, 760, 'x'), aus = new Map(anschluss ? [['1', { id: '1', name: 'Midi Through:Midi Through Port-0 14:0', state: 'connected' }]] : []);
+      Object.defineProperty(e.f.navigator, 'userAgent', { value: `Mozilla/5.0 (${kennung}` }); e.f.navigator.requestMIDIAccess = async () => ({ inputs: new Map(), outputs: aus, onstatechange: null });
+      e.$('#verbinden').click(); await bis(() => e.v.geraet.ohneAnschluss === !anschluss, 'Liste gelesen'); await warte(30);
+      gleich(e.$('#verbindungHilfe').textContent, text); const l = e.$('#leiste'); gleich(l.scrollWidth <= l.clientWidth, true); e.weg();
+    }
+  },
   'T06 Hilfe: beide Sprachen gleich aufgebaut, passt ins Fenster': async () => {
     gleich(HILFE.de.length, HILFE.en.length); for (const l of ['de', 'en']) gleich(HILFE[l].every((x) => x.length === 2 && x[1].length > 20), true);
     const e = await editorSeite(1280, 760); for (let i = 0; i < 2; i++) { e.$('#hilfe').click(); const h = e.$('.hilfe'), r = e.$('#dialog').getBoundingClientRect(); gleich(h.querySelectorAll('p').length, 9); gleich(h.scrollWidth <= h.clientWidth && r.bottom < 760 && r.top > 0, true); gleich(e.$('#dialogTitel').textContent, i ? 'Help' : 'Hilfe'); e.$('#dialog').close(); e.$('#sprache').click(); await warte(10); } e.weg();

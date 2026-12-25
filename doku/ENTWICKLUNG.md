@@ -25,7 +25,7 @@ Die Abschnitte je Stufe halten fest, was damals galt. Den heutigen Stand beschre
 ## Betriebsarten
 | | Eine HTML-Datei | Start mit Python | [Webseite](https://storagemand-hash.github.io/setting-editor-for-v-amp2/) |
 |---|---|---|---|
-| Browser | Chrome, Edge | Firefox, Chrome, Edge | gedacht für alle drei, mit V-AMP ungetestet |
+| Browser | Chrome, Edge | Firefox, Chrome, Edge | Chrome am V-AMP bestätigt; Firefox-Snap unter Linux: kein MIDI; Edge und Windows ungetestet |
 | Zusätzlich nötig | nichts | Python 3 | nichts |
 | Protokoll als Datei | nein | ja, `logs/` | nein |
 | Backups | im Browser, höchstens 20 | `backups/` | im Browser, höchstens 20 |
@@ -260,6 +260,8 @@ Tests: `datei` (D01-D05, simuliert) und `dateigeraet` (H01-H04, am V-AMP, beschr
 
 **Zwei Fallen (25.12.2026, vom Anwender gemeldet: „geht gar nix“):** `app/index.html` per Doppelklick zeigte nur ein leeres Gerippe, jetzt nennt sie die richtige Datei (S09). `vm-midi.sh` meldete das Interface als durchgereicht, obwohl Linux es behalten hatte; jetzt prüft es in QEMU nach und versucht es bis zu dreimal.
 
+**Webseite und Firefox-Snap (25.12.2026, vom Anwender gemeldet):** Ohne `ALSA_CONFIG_PATH` liefert Firefox als Snap leere Anschlusslisten, mit der Einstellung aus `start.sh` sofort das Interface (nachgemessen). Eine Webseite kann das nicht ändern. Weil Linux sonst immer „Midi Through“ meldet, erkennt der Editor den Fall an der leeren Liste (`ohneAnschluss`) und nennt Chrome oder `start.sh` (T10).
+
 ## Offen (Stand 25.12.2026)
-- Speichern auf einen Presetplatz unter Windows; macOS; Installation als App; Webseite mit echtem V-AMP.
+- Speichern auf einen Presetplatz unter Windows; macOS; Installation als App; Webseite unter Windows.
 - Von Hand: in Chrome am V-AMP drehen und Stimmgerät schalten; Klang beim Drehen ohne Knacksen; Reihenfolge Offset und Frequenz beim Auto Wah.

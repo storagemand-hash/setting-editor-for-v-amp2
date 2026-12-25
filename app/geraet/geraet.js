@@ -98,6 +98,8 @@ export class Geraet extends EventTarget {
     }
     const namen = anschluesse(this.#midi).map((a) => a.name + (a.erlaubt ? '' : ' (gesperrt)') + (a.ein ? '' : ' (ohne Eingang)'));
     if (namen.join() !== this.#letzteListe) { this.#letzteListe = namen.join(); this.log('midi.anschluesse', { anschluesse: namen }); }
+    // Unter Linux gibt es immer „Midi Through“. Gar kein Anschluss heißt dort: Der Browser kommt nicht an MIDI heran (Firefox als Snap).
+    if (this.ohneAnschluss !== !namen.length) { this.ohneAnschluss = !namen.length; this.dispatchEvent(new Event('anschluesse')); }
     const zuletzt = this.merker?.getItem(MERKER);
     const liste = anschluesse(this.#midi).filter((a) => a.erlaubt && a.ein && a.aus.state !== 'disconnected')
       .sort((a, b) => (stammName(b.name) === zuletzt) - (stammName(a.name) === zuletzt));
