@@ -192,7 +192,7 @@ Geändert wird nur der Arbeitsspeicher. Der simulierte V-AMP arbeitet Controller
 | T10 | Firefox unter Linux ohne jeden Anschluss (Snap auf der Webseite): Hinweis auf Chrome und start.sh; mit Anschluss oder unter Windows der normale Hinweis |
 | D01-D05 | Eine HTML-Datei mit `file://`, simuliert: startet, lädt nichts nach, speichert mit Backup im Browser, Fenster und Sprache, Backup-Datei; Gemerktes übersteht das Neuladen |
 | H01-H04 | Eine HTML-Datei am V-AMP (`tests/lauf.py dateigeraet`): verbinden, Bank zweimal gleich, sechs Wechsel, altes Preset wieder aktiv. In Firefox: Hinweis, dass MIDI aus Dateien nicht geht |
-| Offen | Chrome: Drehen am V-AMP, Stimmgerät; macOS |
+| Offen | macOS; Installation als App |
 
 ## Ergebnisse
 
@@ -239,3 +239,4 @@ Geändert wird nur der Arbeitsspeicher. Der simulierte V-AMP arbeitet Controller
 | 25.12.2026 | 8 | Von Hand: Webseite in Chrome am V-AMP geht, in Firefox (Snap) nicht, Ursache nachgemessen. Hinweis eingebaut (T10): 163 Tests ohne Gerät bestanden, dazu verteilen, verbindung, datei in Chrome |
 | 25.12.2026 | 8 | Von Hand: Webseite in der Windows-VM mit normalem Firefox (kein Snap) am V-AMP geht |
 | 25.12.2026 | 8 | Von Hand in der Windows-VM: Speichern auf einen Presetplatz und Edge getestet, kein Fehler gemeldet |
+| 25.12.2026 | 8 | Von Hand in Chrome: Drehen am V-AMP und Stimmgerät gehen |

@@ -264,4 +264,4 @@ Tests: `datei` (D01-D05, simuliert) und `dateigeraet` (H01-H04, am V-AMP, beschr
 
 ## Offen (Stand 25.12.2026)
 - macOS; Installation als App.
-- Von Hand: in Chrome am V-AMP drehen und Stimmgerät schalten; Klang beim Drehen ohne Knacksen; Reihenfolge Offset und Frequenz beim Auto Wah.
+- Von Hand: Klang beim Drehen ohne Knacksen; Reihenfolge Offset und Frequenz beim Auto Wah.
