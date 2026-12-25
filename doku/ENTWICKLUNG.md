@@ -20,6 +20,7 @@ Die Abschnitte je Stufe halten fest, was damals galt. Den heutigen Stand beschre
 | `start.sh`, `start.bat`, `start.command` | Start mit Python unter Linux, Windows, macOS |
 | `paket/` | Die fertige HTML-Datei zum Herunterladen, gebaut mit `werkzeug/packen.py` |
 | `privat/`, `backups/`, `logs/` | Nur auf dem eigenen Rechner, nicht im öffentlichen Projekt (`.gitignore`): alter Editor mit Presets, Handbuch, Entwürfe, Backups, Protokolle. Tests, die sie brauchen, melden sonst „ausgelassen“ |
+| `werkzeug/webseite.sh` | Veröffentlicht `app/` aus dem letzten Commit als Webseite (GitHub Pages, Zweig `gh-pages`). Nach Änderungen an `app/` von Hand starten. Ohne GitHub-Workflow, weil der Zugangsschlüssel dafür keine Rechte hat |
 
 ## Betriebsarten
 | | Eine HTML-Datei | Start mit Python | Webseite (https) |
