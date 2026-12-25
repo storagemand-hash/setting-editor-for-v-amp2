@@ -234,3 +234,4 @@ Geändert wird nur der Arbeitsspeicher. Der simulierte V-AMP arbeitet Controller
 | 25.12.2026 | 8 | Standardschrift Arial statt Archivo: 162 Tests ohne Gerät bestanden (Firefox), dazu 55 in Chrome (datei, oberflaeche, verwalten, verteilen) |
 | 25.12.2026 | 8 | Neuer Name „Setting Editor für V-Amp2“: 162 Tests ohne Gerät bestanden (S09 suchte zuerst noch den alten Namen, angepasst und wiederholt), dazu 38 in Chrome |
 | 25.12.2026 | 8 | Projekt aufgeräumt (`privat/`), GPL Version 3: 162 Tests ohne Gerät bestanden; saubere Kopie ohne eigene Dateien: 141 bestanden, 21 ausgelassen. M10 überschritt einmal die Zeitgrenze, als zwei volle Läufe gleichzeitig liefen, danach dreimal bestanden |
+| 25.12.2026 | 8 | Webseite auf GitHub Pages, simuliert: alle Dateien gleich `app/`; Chrome lädt sie, danach auch ohne Netz (Vorrat 28 Dateien), MIDI-Schnittstelle vorhanden; Firefox zeigt die Oberfläche. Mit V-AMP offen |

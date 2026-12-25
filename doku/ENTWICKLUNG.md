@@ -23,10 +23,10 @@ Die Abschnitte je Stufe halten fest, was damals galt. Den heutigen Stand beschre
 | `werkzeug/webseite.sh` | Veröffentlicht `app/` aus dem letzten Commit als Webseite (GitHub Pages, Zweig `gh-pages`). Nach Änderungen an `app/` von Hand starten. Ohne GitHub-Workflow, weil der Zugangsschlüssel dafür keine Rechte hat |
 
 ## Betriebsarten
-| | Eine HTML-Datei | Start mit Python | Webseite (https) |
+| | Eine HTML-Datei | Start mit Python | [Webseite](https://storagemand-hash.github.io/setting-editor-for-v-amp2/) |
 |---|---|---|---|
 | Browser | Chrome, Edge | Firefox, Chrome, Edge | gedacht für alle drei, mit V-AMP ungetestet |
-| Zusätzlich nötig | nichts | Python 3 | Veröffentlichung |
+| Zusätzlich nötig | nichts | Python 3 | nichts |
 | Protokoll als Datei | nein | ja, `logs/` | nein |
 | Backups | im Browser, höchstens 20 | `backups/` | im Browser, höchstens 20 |
 | MIDI-Erlaubnis | Chrome fragt bei jedem Start | wird gemerkt | ungetestet |
@@ -261,6 +261,5 @@ Tests: `datei` (D01-D05, simuliert) und `dateigeraet` (H01-H04, am V-AMP, beschr
 **Zwei Fallen (25.12.2026, vom Anwender gemeldet: „geht gar nix“):** `app/index.html` per Doppelklick zeigte nur ein leeres Gerippe, jetzt nennt sie die richtige Datei (S09). `vm-midi.sh` meldete das Interface als durchgereicht, obwohl Linux es behalten hatte; jetzt prüft es in QEMU nach und versucht es bis zu dreimal.
 
 ## Offen (Stand 25.12.2026)
-- Speichern auf einen Presetplatz unter Windows; macOS; Installation als App; Betrieb als echte Webseite mit V-AMP.
+- Speichern auf einen Presetplatz unter Windows; macOS; Installation als App; Webseite mit echtem V-AMP.
 - Von Hand: in Chrome am V-AMP drehen und Stimmgerät schalten; Klang beim Drehen ohne Knacksen; Reihenfolge Offset und Frequenz beim Auto Wah.
-- Veröffentlichung auf GitHub (Lizenz GNU GPL, Version 3).

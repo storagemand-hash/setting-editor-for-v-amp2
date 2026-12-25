@@ -4,6 +4,8 @@ Unofficial editor for the Behringer V-AMP 2. It runs in the browser and keeps ev
 
 ![Setting Editor for V-Amp2](doku/bild.png)
 
+**Use it online:** https://storagemand-hash.github.io/setting-editor-for-v-amp2/ (nothing to install, also works offline after the first visit; not yet tested there with a real V-AMP)
+
 **Download:** [`setting-editor-for-v-amp2.html`](paket/setting-editor-for-v-amp2.html), one file, open the link and use the download button.
 
 **You need** a V-AMP 2, a MIDI interface with both cables connected, and Chrome or Edge. Firefox also works, but needs Python 3 (see below). Safari has no MIDI.
