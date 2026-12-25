@@ -7,7 +7,7 @@ Inoffizieller Editor für den Behringer V-AMP 2. Läuft im Browser, alles bleibt
 - Chrome oder Edge, sonst nichts. Mit Firefox geht es auch, dann über den Start mit Python (siehe unten). Safari kann kein MIDI.
 
 ## Starten
-**Als Webseite:** https://storagemand-hash.github.io/setting-editor-for-v-amp2/ öffnen, auf **Verbinden** klicken und MIDI erlauben. Nach dem ersten Besuch geht es auch ohne Internet. Am V-AMP getestet mit Chrome unter Linux und Firefox unter Windows 10. Firefox als Snap (Standard bei Ubuntu) findet dort kein MIDI: nimm Chrome oder `./start.sh`.
+**Als Webseite:** https://storagemand-hash.github.io/setting-editor-for-v-amp2/ öffnen, auf **Verbinden** klicken und MIDI erlauben. Nach dem ersten Besuch geht es auch ohne Internet. Am V-AMP getestet mit Chrome unter Linux, Firefox und Edge unter Windows 10. Firefox als Snap (Standard bei Ubuntu) findet dort kein MIDI: nimm Chrome oder `./start.sh`.
 
 Oder die Datei **`setting-editor-for-v-amp2.html` mit Chrome oder Edge öffnen**, auf **Verbinden** klicken und MIDI erlauben. Mehr ist nicht nötig, die Datei enthält den ganzen Editor. Bei jedem Start fragt der Browser neu nach MIDI, bei Dateien merkt er sich die Erlaubnis nicht. Ist Firefox dein Standardbrowser: Rechtsklick auf die Datei, „Öffnen mit“, Chrome oder Edge.
 
