@@ -20,7 +20,8 @@ button,input{font:inherit}h1,h2,h3,p{margin:0}h2{font-size:17px;text-shadow:var(
 /* Die linke Spalte ist genau so hoch wie der Bereich rechts; die Presetliste füllt den Rest. */
 body::before{content:"";grid-area:1/1/3/2;background:var(--satin),linear-gradient(100deg,#0f3582,#123c92);box-shadow:inset -2px 0 3px rgba(2,10,45,.6),1px 0 0 rgba(255,255,255,.3)}
 #leiste{grid-area:1/1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px}main{grid-area:1/2}
-.marke{text-shadow:var(--ts);display:flex;flex-direction:column;gap:4px}.marke strong{font-size:27px;font-weight:800;font-style:italic;line-height:1.1;white-space:nowrap}.marke .fuer{font-size:15px;font-weight:600;font-style:italic;margin-top:-3px}
+.marke{text-shadow:var(--ts);display:flex;flex-direction:column;gap:4px}.marke strong{font-size:27px;font-weight:800;font-style:italic;line-height:1.1;white-space:nowrap}.fuerZeile{display:flex;align-items:center;gap:8px;margin-top:-3px}.marke .fuer{font-size:15px;font-weight:600;font-style:italic}
+#info{width:24px;height:24px;flex:none;padding:0;border:1.5px solid #e6ebf8;border-radius:50%;background:var(--schwarz);color:#fff;font:italic 700 14px/1 Georgia,serif;cursor:pointer}.hilfe a{color:#fff;text-underline-offset:3px;overflow-wrap:anywhere}
 #verbindungText{white-space:nowrap}#verbindung{display:flex;align-items:center;gap:9px}#verbindungHilfe{font-size:14px}#verbindungHilfe:empty{display:none}
 .suche .led{background:#ffc83d;box-shadow:0 0 9px #ffc83d}.verbunden .led{background:#ff4b3e;box-shadow:0 0 10px #ff4b3e}
 #presets{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-color:#7fa6ee transparent;scrollbar-width:thin;display:flex;flex-direction:column}
