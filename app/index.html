@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><title>Setting Editor für V-Amp2</title>
+<meta name="description" content="Unofficial browser-based editor for the Behringer V-AMP 2: edit, save and back up presets over Web MIDI. No installation, works offline.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c92">
 <link rel="icon" href="icon.svg"><link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +17,7 @@
 <linearGradient id="gCab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3e49"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>
 </defs></svg>
 <aside id="leiste">
-  <div class="marke"><strong>Setting Editor</strong><span class="fuer" data-t="fuer"></span>
+  <div class="marke"><strong>Setting Editor</strong><div class="fuerZeile"><span class="fuer" data-t="fuer"></span><button type="button" id="info" data-t-label="info">i</button></div>
     <p id="verbindung" role="status"><span class="led"></span><span id="verbindungText"></span></p>
     <p id="verbindungHilfe"></p><button type="button" id="verbinden" class="taste" hidden></button></div>
   <input id="suche" type="search" class="feld" data-t-platzhalter="presetSuchen" autocomplete="off">

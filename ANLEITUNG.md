@@ -43,7 +43,8 @@ Die Taste **Hilfe** unten im Editor erklärt alle Bereiche. Das Wichtigste:
 |---|---|
 | „Suche V-AMP 2 …“ | Gerät an? Beide MIDI-Kabel richtig herum? MIDI Thru aus? |
 | „Kein MIDI-Zugriff“ | Im Browser MIDI erlauben und das Interface vor dem Start anstecken |
-| Firefox-Snap findet kein MIDI | Einmal `sudo snap connect firefox:alsa` ausführen |
+| Firefox-Snap findet kein MIDI | Mit `./start.sh` starten, das richtet den Zugriff ein. Von Hand: `sudo snap connect firefox:alsa` |
+| Anderer Browser als Snap (z. B. Vivaldi) findet kein MIDI | Chrome oder Edge als Paket installieren, nicht als Snap |
 | „Port ist belegt“ | Der Editor läuft schon. Sonst `PORT=8770 ./start.sh` |
 
 Protokolle gibt es nur beim Start mit Python, sie liegen in `logs/`. Der Editor schickt nichts ins Internet.

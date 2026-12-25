@@ -23,3 +23,38 @@ export const HILFE = {
     ['About', 'Setting Editor for V-Amp2 is an independent project, not made or endorsed by Behringer. The names Behringer and V-AMP belong to their owners and only say which device the editor works with. Free software under the GNU GPL, version 3, without any warranty.'],
   ],
 };
+
+// Fenster, wenn die Verbindung nicht klappt. Der dritte Eintrag "linux" heißt: nur dort zeigen.
+export const MIDI_HILFE = {
+  de: [
+    ['Gerät und Kabel', 'Ist das MIDI-Interface eingesteckt und der V-AMP 2 an? Stecken beide MIDI-Kabel, OUT an IN und IN an OUT? MIDI Thru muss am V-AMP ausgeschaltet sein.'],
+    ['Erlaubnis', 'Erlaube MIDI, wenn der Browser fragt. Hast du es früher abgelehnt, ändere es in den Website-Einstellungen links neben der Adresse.'],
+    ['Browser als Snap', 'Unter Ubuntu sind Browser oft als Snap installiert, Firefox sogar ab Werk. Snaps kommen häufig nicht an MIDI heran, auch wenn du es erlaubst. Firefox geht, wenn du den Editor mit ./start.sh startest. Der Vivaldi-Snap geht gar nicht.', 'linux'],
+    ['Alternative', 'Nimm Google Chrome oder Microsoft Edge. Installiere sie unter Linux als Paket von google.com/chrome oder microsoft.com/edge, nicht als Snap.'],
+  ],
+  en: [
+    ['Device and cables', 'Is the MIDI interface plugged in and the V-AMP 2 switched on? Are both MIDI cables connected, OUT to IN and IN to OUT? MIDI Thru must be off on the V-AMP.'],
+    ['Permission', 'Allow MIDI when the browser asks. If you blocked it earlier, change it in the site settings to the left of the address.'],
+    ['Browser as a snap', 'On Ubuntu, browsers are often installed as snaps, and Firefox is one by default. Snaps often cannot reach MIDI, even if you allow it. Firefox works if you start the editor with ./start.sh. The Vivaldi snap does not work at all.', 'linux'],
+    ['Alternative', 'Use Google Chrome or Microsoft Edge. On Linux, install them as a package from google.com/chrome or microsoft.com/edge, not as a snap.'],
+  ],
+};
+
+// Info-Fenster. Der dritte Eintrag ist eine Adresse, sie steht als Link unter dem Text.
+const QUELLE = 'https://github.com/storagemand-hash/setting-editor-for-v-amp2', LIZENZ = 'https://www.gnu.org/licenses/gpl-3.0.html';
+export const INFO = {
+  de: [
+    ['Projekt', 'Mit diesem Editor stellst du den V-AMP 2 im Browser ein: Klänge ändern, Presets speichern, ordnen und sichern. Alles bleibt auf deinem Rechner.'],
+    ['Warum', 'Es ist ein privates Projekt, entstanden aus dem Wunsch, Geräte am Leben zu halten, die der Hersteller aufgegeben hat.'],
+    ['Haftung', 'Inoffiziell und ohne jede Verbindung zu Behringer: nicht von Behringer gemacht, unterstützt oder empfohlen. Die Namen Behringer und V-AMP gehören ihren Inhabern und sagen hier nur, zu welchem Gerät der Editor passt. Benutzung auf eigene Gefahr.'],
+    ['Lizenz', 'Freie Software unter der GNU General Public License, Version 3, ohne Gewähr.', LIZENZ],
+    ['GitHub', 'Quelltext, Anleitung und Fehlermeldungen:', QUELLE],
+  ],
+  en: [
+    ['Project', 'This editor lets you control the V-AMP 2 from your browser: change sounds, and save, organize and back up presets. Everything stays on your computer.'],
+    ['Why', 'It is a private project, born from the desire to keep equipment alive that its manufacturer has abandoned.'],
+    ['Disclaimer', 'Unofficial and with no connection whatsoever to Behringer: not made, endorsed or supported by them. The names Behringer and V-AMP belong to their owners and only say which device the editor works with. Use it at your own risk.'],
+    ['License', 'Free software under the GNU General Public License, version 3, without any warranty.', LIZENZ],
+    ['GitHub', 'Source code, manual and bug reports:', QUELLE],
+  ],
+};

@@ -10,7 +10,8 @@ const TEXTE = {
   keinMidiDatei: ['Firefox erlaubt MIDI nicht aus einer Datei. Öffne sie mit Chrome oder Edge.', 'Firefox does not allow MIDI from a file. Open it with Chrome or Edge.'],
   firefoxLinux: ['Firefox findet kein MIDI. Nimm Chrome oder starte mit start.sh.', 'Firefox finds no MIDI. Use Chrome or start with start.sh.'],
   keinMidi: ['Dieser Browser kann kein MIDI. Nimm Firefox, Chrome oder Edge.', 'This browser has no MIDI. Use Firefox, Chrome or Edge.'], hilfe: ['Hilfe', 'Help'],
-  verbinden: ['Verbinden', 'Connect'],
+  info: ['Über dieses Projekt', 'About this project'],
+  verbinden: ['Verbinden', 'Connect'], midiHilfe: ['Keine Verbindung zum V-AMP 2', 'No connection to the V-AMP 2'], erneut: ['Nochmal versuchen', 'Try again'],
   zweitesFenster: ['Der Editor ist schon in einem anderen Fenster offen.', 'The editor is already open in another window.'],
   uebernehmen: ['Hier weiterarbeiten', 'Continue here'],
   // Presets

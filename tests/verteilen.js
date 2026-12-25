@@ -1,6 +1,7 @@
 // Webseiten-Fassung ohne lokalen Server, Betrieb ohne Internet, Hilfe.
 import { sicherungAblegen, sicherungen } from '/app/zustand/sicherungen.js';
-import { HILFE } from '/app/sprache/hilfe.js';
+import { HILFE, MIDI_HILFE, INFO } from '/app/sprache/hilfe.js';
+import { SimVamp } from '/app/geraet/simulator.js';
 import * as S from '/app/protokoll/sysex.js';
 import { gleich, bis, warte, editorSeite } from './hilfe.js';
 const speicher = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); } }; };
@@ -38,6 +39,36 @@ export default {
       e.$('#verbinden').click(); await bis(() => e.v.geraet.ohneAnschluss === !anschluss, 'Liste gelesen'); await warte(30);
       gleich(e.$('#verbindungHilfe').textContent, text); const l = e.$('#leiste'); gleich(l.scrollWidth <= l.clientWidth, true); e.weg();
     }
+  },
+  'T11 Hilfefenster ohne MIDI: einmal je Versuch, Snap nur unter Linux, schließt sich beim Verbinden': async () => {
+    gleich(MIDI_HILFE.de.map((x) => x[2]).join(), MIDI_HILFE.en.map((x) => x[2]).join());
+    for (const [kennung, snap] of [['X11; Ubuntu; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0', true], ['Windows NT 10.0; rv:154.0) Gecko/20100101 Firefox/154.0', false]]) {
+      const e = await editorSeite(1280, 760, 'x'), sim = new SimVamp(), d = e.$('#dialog'); Object.defineProperty(e.f.navigator, 'userAgent', { value: `Mozilla/5.0 (${kennung}` });
+      const offen = () => d.open && d.className === 'midiHilfe', nochmal = () => e.$('#dialog .silber').click();
+      e.f.navigator.requestMIDIAccess = async () => { throw new e.f.DOMException('gesperrt', 'SecurityError'); };
+      gleich(d.open, false); e.$('#verbinden').click(); await bis(offen, 'Hilfe nach Ablehnung');
+      gleich(d.textContent.includes('Browser als Snap'), snap); gleich(/Google Chrome oder Microsoft Edge/.test(d.textContent), true);
+      const h = e.$('.hilfe'), r = d.getBoundingClientRect(); gleich(h.scrollWidth <= h.clientWidth && r.bottom < 760 && r.top > 0, true);
+      e.f.navigator.requestMIDIAccess = async () => ({ inputs: new Map(), outputs: new Map(), onstatechange: null });
+      nochmal(); await bis(() => e.v.geraet.ohneAnschluss === true && offen(), 'Hilfe ohne Anschluss'); d.close(); await warte(2500); gleich(d.open, false);
+      e.v.geraet.beenden(); e.f.navigator.requestMIDIAccess = sim.oeffnen; e.$('#verbinden').click(); await e.bereit(); gleich(d.open, false); e.weg();
+    }
+  },
+  'T12 Hilfefenster: V-AMP antwortet nicht, erst nach 8 s, schließt sich von selbst': async () => {
+    const e = await editorSeite(1280, 760, 'x'), sim = new SimVamp(), d = e.$('#dialog'); let stumm = true;
+    const leer = { inputs: new Map(), outputs: new Map([['1', { id: '1', name: 'Midi Through Port-0', state: 'connected' }]]), onstatechange: null };
+    e.f.navigator.requestMIDIAccess = async () => (stumm ? leer : sim.oeffnen()); e.v.geraet.darfNachfragen = async () => true;
+    const start = Date.now(); e.$('#verbinden').click(); await warte(5000); gleich(d.open, false);
+    await bis(() => d.open && d.className === 'midiHilfe', 'Hilfe', 6000); gleich(Date.now() - start >= 7900, true);
+    stumm = false; await bis(() => e.v.geraet.zustand.art === 'verbunden' && !d.open, 'von selbst zu', 6000); e.weg();
+  },
+  'T13 Info: beide Sprachen, Hinweis zu Behringer, Links zu Lizenz und GitHub, passt ins Fenster': async () => {
+    gleich(INFO.de.map((x) => x[2]).join(), INFO.en.map((x) => x[2]).join());
+    const e = await editorSeite(1280, 760); for (const [titel, text] of [['Über dieses Projekt', 'ohne jede Verbindung zu Behringer'], ['About this project', 'no connection whatsoever to Behringer']]) {
+      gleich(e.$('#info').getAttribute('aria-label'), titel); e.$('#info').click(); const d = e.$('#dialog'), h = e.$('.hilfe'), r = d.getBoundingClientRect(); gleich(e.$('#dialogTitel').textContent, titel); gleich(h.textContent.includes(text), true);
+      gleich([...h.querySelectorAll('a')].map((a) => `${a.href} ${a.target} ${a.rel}`).join(), 'https://www.gnu.org/licenses/gpl-3.0.html _blank noopener noreferrer,https://github.com/storagemand-hash/setting-editor-for-v-amp2 _blank noopener noreferrer');
+      gleich(h.scrollWidth <= h.clientWidth && r.bottom < 760 && r.top > 0, true); d.close(); e.$('#sprache').click(); await warte(10);
+    } e.weg();
   },
   'T06 Hilfe: beide Sprachen gleich aufgebaut, passt ins Fenster': async () => {
     gleich(HILFE.de.length, HILFE.en.length); for (const l of ['de', 'en']) gleich(HILFE[l].every((x) => x.length === 2 && x[1].length > 20), true);

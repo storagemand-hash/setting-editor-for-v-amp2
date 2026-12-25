@@ -5,7 +5,7 @@ import { INDEX, PARAMETER, alsText, delayWerte, DELAY_MAX_SCHRITTE } from '../pr
 import { STANDARD_CABINET, BYPASS } from '../protokoll/namen.js';
 import { presetName, platzName } from '../protokoll/sysex.js';
 import { t, tName, sprache, spracheWechseln, inAllenSprachen, fehlend } from '../sprache/texte.js';
-import { HILFE } from '../sprache/hilfe.js';
+import { HILFE, MIDI_HILFE, INFO } from '../sprache/hilfe.js';
 import { sicherungAblegen, sicherungen } from '../zustand/sicherungen.js';
 import { log, senden, backupAblegen, fehlerMitschreiben, lokal } from '../log.js';
 import { Einstellungen } from '../zustand/einstellungen.js';
@@ -191,9 +191,15 @@ $('backup').onclick = async () => {
   } catch (f) { backup = { art: 'backupFehler', text: f.message }; }
   log(backup.art, backup); zeichnen(); setTimeout(() => { backup = null; zeichnen(); }, 10000);
 };
+const hilfetext = (eintraege) => {
+  const text = el('div', { className: 'hilfe', tabIndex: 0 }, ...eintraege.flatMap(([h, x, mehr]) => [el('h3', { textContent: h }), el('p', { textContent: x }, ...(mehr?.startsWith('https://') ? [el('br'), el('a', { href: mehr, textContent: mehr.slice(8), target: '_blank', rel: 'noopener noreferrer' })] : []))])); text.setAttribute('role', 'region'); text.setAttribute('aria-labelledby', 'dialogTitel');
+  return text;
+};
 $('hilfe').onclick = () => {
-  const text = el('div', { className: 'hilfe', tabIndex: 0 }, ...HILFE[sprache()].flatMap(([h, x]) => [el('h3', { textContent: h }), el('p', { textContent: x })])); text.setAttribute('role', 'region'); text.setAttribute('aria-labelledby', 'dialogTitel');
-  fenster(t('hilfe'), '', text, el('div', { className: 'reihe' }, taste(t('vSchliessen'), zu, 'taste silber')));
+  fenster(t('hilfe'), '', hilfetext(HILFE[sprache()]), el('div', { className: 'reihe' }, taste(t('vSchliessen'), zu, 'taste silber')));
+};
+$('info').onclick = () => {
+  fenster(t('info'), '', hilfetext(INFO[sprache()]), el('div', { className: 'reihe' }, taste(t('vSchliessen'), zu, 'taste silber')));
 };
 $('sprache').onclick = () => { spracheWechseln(); zeichnen(); };
 
@@ -278,12 +284,29 @@ function jetztZeichnen() {
 editor.addEventListener('aenderung', zeichnen); geraet.addEventListener('zustand', zeichnen); geraet.addEventListener('anschluesse', zeichnen);
 
 // ---- Start: nur ein Fenster spricht mit dem Gerät ----
-let zweites = false;
+let zweites = false, sperreHier = false;
+// Klappt die Verbindung nicht, erscheint einmal je Versuch ein Hilfefenster: sofort ohne MIDI-Zugriff oder ohne jeden Anschluss, sonst nach 8 s.
+let hilfeOffen = false, hilfeUhr = 0;
+function midiHilfe() {
+  if (!hilfeOffen || !['suche', 'abgelehnt'].includes(geraet.zustand.art) || dialog.open || $('verwaltung').open) return;
+  hilfeOffen = false; log('midi.hilfe', { zustand: geraet.zustand.art, ohneAnschluss: !!geraet.ohneAnschluss });
+  const linux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+  fenster(t('midiHilfe'), 'midiHilfe', hilfetext(MIDI_HILFE[sprache()].filter((x) => x[2] !== 'linux' || linux)),
+    el('div', { className: 'reihe' }, taste(t('vSchliessen'), zu), taste(t('erneut'), () => { zu(); starten(zweites); }, 'taste silber')));
+}
+geraet.addEventListener('zustand', () => {
+  const { art } = geraet.zustand;
+  if (art === 'abgelehnt') midiHilfe();
+  if (art === 'verbunden') { hilfeOffen = false; clearTimeout(hilfeUhr); if (dialog.open && dialog.className === 'midiHilfe') zu(); }
+});
+// Kommt erst, wenn der Browser MIDI erlaubt hat. Die Zeit für die Nachfrage zählt also nicht mit.
+geraet.addEventListener('anschluesse', () => { clearTimeout(hilfeUhr); hilfeUhr = setTimeout(midiHilfe, geraet.ohneAnschluss ? 0 : 8000); });
 async function starten(uebernehmen = false) {
-  if (simulation || !navigator.locks) return geraet.starten();
+  hilfeOffen = true; clearTimeout(hilfeUhr); geraet.ohneAnschluss = undefined;
+  if (simulation || !navigator.locks || sperreHier) return geraet.starten();   // eigene Sperre: neuer Versuch im selben Fenster
   navigator.locks.request('vamp2-editor', uebernehmen ? { steal: true } : { ifAvailable: true }, (sperre) => {
-    zweites = !sperre; zeichnen(); if (!sperre) return; geraet.starten(); return new Promise(() => {});
-  }).catch(() => { zweites = true; geraet.beenden(); zeichnen(); log('fenster.uebernommen'); });
+    zweites = !sperre; zeichnen(); if (!sperre) return; sperreHier = true; geraet.starten(); return new Promise(() => {});
+  }).catch(() => { sperreHier = false; zweites = true; geraet.beenden(); zeichnen(); log('fenster.uebernommen'); });
 }
 $('verbinden').onclick = () => { log('klick', { knopf: 'verbinden' }); starten(zweites); };
 if (new URLSearchParams(location.search).has('test')) window.vamp = { geraet, editor, einstellungen, sim, regler, fehlend, zeichnen: jetztZeichnen, senden };

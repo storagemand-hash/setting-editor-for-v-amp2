@@ -190,6 +190,8 @@ Geändert wird nur der Arbeitsspeicher. Der simulierte V-AMP arbeitet Controller
 | V20 | Nur das erste Stück kommt an: Presets einzeln gelesen |
 | Windows | `tests/windows.py`: alle Tests in Edge, Chrome und Firefox |
 | T10 | Firefox unter Linux ohne jeden Anschluss (Snap auf der Webseite): Hinweis auf Chrome und start.sh; mit Anschluss oder unter Windows der normale Hinweis |
+| T11, T12 | Hilfefenster, wenn MIDI nicht verbindet: sofort ohne Zugriff oder Anschluss, sonst nach 8 s; Snap-Hinweis nur unter Linux; schließt sich beim Verbinden |
+| T13 | Info-Fenster in beiden Sprachen: Hinweis zu Behringer, Links zu Lizenz und GitHub |
 | D01-D05 | Eine HTML-Datei mit `file://`, simuliert: startet, lädt nichts nach, speichert mit Backup im Browser, Fenster und Sprache, Backup-Datei; Gemerktes übersteht das Neuladen |
 | H01-H04 | Eine HTML-Datei am V-AMP (`tests/lauf.py dateigeraet`): verbinden, Bank zweimal gleich, sechs Wechsel, altes Preset wieder aktiv. In Firefox: Hinweis, dass MIDI aus Dateien nicht geht |
 | Offen | macOS; Installation als App |
