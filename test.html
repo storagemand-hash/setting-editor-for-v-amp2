@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de"><meta charset="utf-8"><title>V-AMP 2: Verbindung und Backup</title>
+<meta name="viewport" content="width=device-width"><link rel="icon" href="data:,">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#1d3f74;color:#fff}
+button{font:inherit;padding:.6rem 1.2rem;margin:0 .4rem .4rem 0;border-radius:.5rem;border:2px solid #fff;background:#111;color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#status{padding:.8rem 1rem;border-radius:.5rem;background:#000a;font-size:1.15rem}
+#status::before{content:"●  ";color:#888}#status[data-art=suche]::before{color:#ffc83d}#status[data-art=verbunden]::before{color:#4be36a}#status[data-art=abgelehnt]::before{color:#ff4b3e}
+li{margin:.3rem 0;overflow-wrap:anywhere}.ok::marker{content:"✓  "}.nein::marker{content:"✗  "}.nein{color:#ffb3a8}
+pre{background:#0008;padding:1rem;border-radius:.5rem;font-size:13px;overflow:auto}#namen{columns:3 11rem}
+</style>
+<h1>V-AMP 2: Verbindung und Backup</h1>
+<p>Diese Seite liest nur. Am Gerät wird nichts verändert.</p>
+<p id="status" role="status" data-art="aus">Nicht verbunden</p>
+<button id="verbinden">Verbinden</button><button id="backup" disabled>Backup speichern</button><button id="los" disabled>Test starten</button>
+<ol id="liste"></ol><h2>Verlauf</h2><p>Wird automatisch im Ordner <code>logs/</code> gespeichert.</p><pre id="verlauf"></pre><pre id="namen" hidden></pre>
+<script type="module">
+import { Geraet, erlaubnisDauerhaft } from './geraet/geraet.js';
+import { log, senden, backupAblegen, fehlerMitschreiben } from './log.js';
+import { presetName, platzName, ARBEITSSPEICHER } from './protokoll/sysex.js';
+const $ = (id) => document.getElementById(id);
+const simulation = new URLSearchParams(location.search).has('simulation');
+fehlerMitschreiben();
+let optionen = {};
+if (simulation) {
+  const { SimVamp } = await import('./geraet/simulator.js');
+  window.sim = new SimVamp();
+  optionen = { oeffnen: sim.oeffnen, darfNachfragen: async () => true, merker: null };
+}
+const geraet = new Geraet({ ...optionen, log });
+const verlauf = (t) => { $('verlauf').textContent += `${new Date().toLocaleTimeString('de')}  ${t}\n`; };
+const TEXT = {
+  aus: () => 'Nicht verbunden', suche: () => 'Suche V-AMP 2 … (eingeschaltet, MIDI-Kabel in beide Richtungen?)',
+  verbunden: (t) => `Verbunden: ${t}`,
+  abgelehnt: () => 'Der Browser gibt keinen MIDI-Zugriff. Erlaubnis geben oder MIDI-Interface anstecken, dann „Verbinden“.',
+};
+let beschaeftigt = false;
+function zeigen() {
+  const { art, text } = geraet.zustand, t = TEXT[art](text) + (simulation ? ' (Simulation)' : '');
+  $('status').textContent = t; $('status').dataset.art = art;
+  $('verbinden').disabled = art === 'suche' || art === 'verbunden';
+  $('backup').disabled = $('los').disabled = beschaeftigt || art !== 'verbunden';
+}
+geraet.addEventListener('zustand', () => { zeigen(); if (geraet.zustand.art !== 'aus') verlauf($('status').textContent); });
+const zeile = (ok, text) => {
+  const li = document.createElement('li'); li.className = ok ? 'ok' : 'nein'; li.textContent = text; $('liste').append(li); log('test.zeile', { ok, text });
+};
+const sha = async (d) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', d))].map((b) => b.toString(16).padStart(2, '0')).join('');
+async function mitSperre(f) {
+  beschaeftigt = true; delete document.body.dataset.fertig; $('liste').replaceChildren(); $('namen').hidden = true; zeigen();
+  try { await f(); } catch (e) { zeile(false, e.message); }
+  beschaeftigt = false; await senden(); document.body.dataset.fertig = '1'; zeigen();
+}
+$('verbinden').onclick = () => { log('klick', { knopf: 'verbinden' }); geraet.starten(); };
+$('backup').onclick = () => mitSperre(async () => {
+  log('klick', { knopf: 'backup' });
+  const b = await geraet.sichern();
+  const pfad = simulation ? null : await backupAblegen(b.datei, b.bytes);
+  if (pfad) { zeile(true, `Backup gespeichert: ${pfad} (${b.bytes.length} Bytes, zweimal gleich gelesen)`); verlauf(`Backup ${pfad}`); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([b.bytes], { type: 'application/octet-stream' })); a.download = b.datei;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  zeile(true, `Backup: ${b.bytes.length} Bytes, zweimal gleich gelesen, Datei ${b.datei}`); verlauf(`Backup ${b.datei}`);
+});
+$('los').onclick = () => mitSperre(async () => {
+  log('klick', { knopf: 'test' });
+  const p = await geraet.presetLesen(ARBEITSSPEICHER);
+  zeile(true, `Aktuelles Preset: ${presetName(p.daten)}`);
+  const t = performance.now(), b = await geraet.sichern(), h = await sha(b.bytes);
+  zeile(true, `Bank zweimal bytegleich gelesen: ${b.bytes.length} Bytes in ${((performance.now() - t) / 1000).toFixed(1)} s, Prüfsumme ${h.slice(0, 16)}`);
+  let gleich = 0;
+  for (const i of [0, 10, 62, 124]) if ((await geraet.presetLesen(i)).daten.every((x, k) => x === b.presets[i][k])) gleich++;
+  zeile(gleich === 4, `Einzeln gelesene Presets stimmen mit der Bank überein: ${gleich} von 4`);
+  $('namen').textContent = b.presets.map((x, i) => `${platzName(i).padEnd(4)}${presetName(x)}`).join('\n');
+  $('namen').hidden = false;
+});
+document.body.dataset.bereit = '1';
+if (await erlaubnisDauerhaft()) geraet.starten();
+</script></html>
