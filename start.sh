@@ -17,6 +17,13 @@ if [ -n "$NAMEN" ]; then
   for b in $NAMEN; do CHROME=$(command -v $b) && break; done
   [ -n "$CHROME" ] || { echo "$WAHL ist nicht installiert."; exit 1; }
 fi
+# Firefox als Snap findet MIDI nur, wenn "alsa" verbunden ist. Fehlt das, einmalig verbinden (bleibt gespeichert).
+if [ -z "$CHROME" ] && [ -d /snap/firefox ] && snap connections firefox 2>/dev/null | grep -q 'firefox:alsa  *- '; then
+  echo "Firefox (Snap) hat noch keinen MIDI-Zugriff. Er wird jetzt eingerichtet, dafür ist dein Passwort nötig."
+  # Ohne Terminal (Startmenü) fragt snap selbst in einem Fenster nach dem Passwort.
+  if [ -t 0 ]; then sudo snap connect firefox:alsa; else snap connect firefox:alsa; fi ||
+    echo "Nicht verbunden, MIDI geht so nicht. Von Hand: sudo snap connect firefox:alsa"
+fi
 ADRESSE="http://localhost:$PORT/${1:-index.html}"
 python3 "$ORT/werkzeug/server.py" "$PORT" &
 SERVER=$!
