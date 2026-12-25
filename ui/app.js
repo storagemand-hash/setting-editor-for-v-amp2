@@ -234,7 +234,7 @@ function jetztZeichnen() {
   // Verbindung
   $('verbindung').className = z.art; const fremd = zweites && z.art === 'aus';
   $('verbindungText').textContent = (z.art === 'verbunden' ? t('verbunden', { kanal: geraet.verbindung.id + 1 }) : t({ aus: 'nichtVerbunden', suche: 'suche', abgelehnt: 'abgelehnt' }[z.art]));
-  $('verbindungHilfe').textContent = fremd ? t('zweitesFenster') : z.art === 'suche' ? t('sucheHilfe') : z.art === 'abgelehnt' ? t(!simulation && !navigator.requestMIDIAccess ? (location.protocol === 'file:' && /Firefox/.test(navigator.userAgent) ? 'keinMidiDatei' : 'keinMidi') : 'abgelehntHilfe') : simulation ? t('simulation') : '';
+  $('verbindungHilfe').textContent = fremd ? t('zweitesFenster') : z.art === 'suche' ? t(geraet.ohneAnschluss && /Linux.*Firefox/.test(navigator.userAgent) ? 'firefoxLinux' : 'sucheHilfe') : z.art === 'abgelehnt' ? t(!simulation && !navigator.requestMIDIAccess ? (location.protocol === 'file:' && /Firefox/.test(navigator.userAgent) ? 'keinMidiDatei' : 'keinMidi') : 'abgelehntHilfe') : simulation ? t('simulation') : '';
   $('verbinden').hidden = z.art === 'suche' || z.art === 'verbunden'; $('verbinden').textContent = t(fremd ? 'uebernehmen' : 'verbinden');
   $('backup').disabled = z.art !== 'verbunden' || backup?.art === 'backupLaeuft';
   // Kopf
@@ -275,7 +275,7 @@ function jetztZeichnen() {
   }
   document.body.dataset.zustand = e.schreibt ? 'schreiben' : e.laedt ?? (bereit ? 'bereit' : 'leer');
 }
-editor.addEventListener('aenderung', zeichnen); geraet.addEventListener('zustand', zeichnen);
+editor.addEventListener('aenderung', zeichnen); geraet.addEventListener('zustand', zeichnen); geraet.addEventListener('anschluesse', zeichnen);
 
 // ---- Start: nur ein Fenster spricht mit dem Gerät ----
 let zweites = false;
