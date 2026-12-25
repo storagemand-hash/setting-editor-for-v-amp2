@@ -4,7 +4,7 @@ Unofficial editor for the Behringer V-AMP 2. It runs in the browser and keeps ev
 
 ![Setting Editor for V-Amp2](doku/bild.png)
 
-**Use it online:** https://storagemand-hash.github.io/setting-editor-for-v-amp2/ (nothing to install, also works offline after the first visit). Tested with a real V-AMP in Chrome on Linux. Firefox as a snap (the Ubuntu default) finds no MIDI there; use Chrome, or `./start.sh`.
+**Use it online:** https://storagemand-hash.github.io/setting-editor-for-v-amp2/ (nothing to install, also works offline after the first visit). Tested with a real V-AMP in Chrome on Linux and in Firefox on Windows 10. Firefox as a snap (the Ubuntu default) finds no MIDI there; use Chrome, or `./start.sh`.
 
 **Download:** [`setting-editor-for-v-amp2.html`](paket/setting-editor-for-v-amp2.html), one file, open the link and use the download button.
 
