@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>V-AMP 2 Tests</title><pre id="aus"></pre>
+<script type="module">
+import { laufen } from './laufen.js';
+const satz = new URLSearchParams(location.search).get('satz').replace(/\W/g, '');
+document.getElementById('aus').textContent = await laufen(satz, () => import(`./${satz}.js`));
+</script></html>

@@ -1,0 +1,8 @@
+# Eigene Dateien: Presets, Backups, Protokolle, Handbuch, Entwürfe
+privat/
+backups/
+logs/
+# Wird von werkzeug/packen.py gebaut
+paket/*.zip
+__pycache__/
+*.pyc
